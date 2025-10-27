@@ -13,9 +13,11 @@ export default function About() {
   ];
 
   const team = [
-    { name: "Kartik Sharma", role: "Founder & Director", initials: "KS" },
-    { name: "Vedaang Sharma", role: "Co-Founder & Tech Lead", initials: "VS" },
-    { name: "Dr. Sarah Johnson", role: "Chief Veterinarian", initials: "SJ" },
+    { name: "Kartik Sharma", role: "Builder & Owner", initials: "KS" },
+    { name: "Shobha Bhati", role: "Founder & Owner", initials: "SB" },
+    { name: "Prince Kumar Ray", role: "Management & Owner", initials: "PR" },
+    { name: "Sreshtha Chaudhuri", role: "Forensic & Owner", initials: "SC" },
+    { name: "Sunil Kumar", role: "BCom", initials: "SK" },
   ];
 
   const timeline = [
@@ -101,7 +103,7 @@ export default function About() {
             </p>
           </div>
           
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8">
             {team.map((member, index) => (
               <Card key={index} className="text-center hover-elevate" data-testid={`card-team-${index}`}>
                 <CardContent className="pt-8 pb-8">

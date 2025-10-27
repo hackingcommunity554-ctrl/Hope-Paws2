@@ -5,6 +5,7 @@ import {
   insertEmergencyReportSchema,
   insertDonationSchema,
   insertContactMessageSchema,
+  insertVolunteerSchema,
 } from "@shared/schema";
 
 async function sendEmergencyNotification(report: any) {
@@ -164,6 +165,59 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching contact messages:", error);
       res.status(500).json({ error: "Failed to fetch contact messages" });
+    }
+  });
+
+  app.patch("/api/emergency-reports/:id", async (req, res) => {
+    try {
+      const report = await storage.updateEmergencyReport(req.params.id, req.body);
+      if (!report) {
+        return res.status(404).json({ error: "Emergency report not found" });
+      }
+      res.json(report);
+    } catch (error) {
+      console.error("Error updating emergency report:", error);
+      res.status(500).json({ error: "Failed to update emergency report" });
+    }
+  });
+
+  app.post("/api/volunteers", async (req, res) => {
+    try {
+      const validatedData = insertVolunteerSchema.parse(req.body);
+      const volunteer = await storage.createVolunteer(validatedData);
+      
+      console.log(`Volunteer registration: ${volunteer.name} from ${volunteer.city}`);
+      
+      res.json(volunteer);
+    } catch (error: any) {
+      console.error("Error creating volunteer:", error);
+      res.status(400).json({ 
+        error: "Invalid request data", 
+        details: error.errors || error.message 
+      });
+    }
+  });
+
+  app.get("/api/volunteers", async (req, res) => {
+    try {
+      const volunteers = await storage.getVolunteers();
+      res.json(volunteers);
+    } catch (error) {
+      console.error("Error fetching volunteers:", error);
+      res.status(500).json({ error: "Failed to fetch volunteers" });
+    }
+  });
+
+  app.patch("/api/volunteers/:id", async (req, res) => {
+    try {
+      const volunteer = await storage.updateVolunteer(req.params.id, req.body);
+      if (!volunteer) {
+        return res.status(404).json({ error: "Volunteer not found" });
+      }
+      res.json(volunteer);
+    } catch (error) {
+      console.error("Error updating volunteer:", error);
+      res.status(500).json({ error: "Failed to update volunteer" });
     }
   });
 

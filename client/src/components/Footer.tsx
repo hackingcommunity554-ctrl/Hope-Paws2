@@ -71,6 +71,16 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/track" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-track">
+                  Track Report
+                </Link>
+              </li>
+              <li>
+                <Link href="/volunteer" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-volunteer">
+                  Volunteer
+                </Link>
+              </li>
+              <li>
                 <Link href="/contact" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-contact">
                   Contact Us
                 </Link>

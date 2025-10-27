@@ -9,6 +9,9 @@ import Directory from "@/pages/Directory";
 import Donate from "@/pages/Donate";
 import About from "@/pages/About";
 import Contact from "@/pages/Contact";
+import Admin from "@/pages/Admin";
+import Volunteer from "@/pages/Volunteer";
+import TrackEmergency from "@/pages/TrackEmergency";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -20,6 +23,9 @@ function Router() {
       <Route path="/donate" component={Donate} />
       <Route path="/about" component={About} />
       <Route path="/contact" component={Contact} />
+      <Route path="/admin" component={Admin} />
+      <Route path="/volunteer" component={Volunteer} />
+      <Route path="/track" component={TrackEmergency} />
       <Route component={NotFound} />
     </Switch>
   );

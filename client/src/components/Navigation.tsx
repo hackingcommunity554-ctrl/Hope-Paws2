@@ -11,6 +11,8 @@ export function Navigation() {
     { href: "/", label: "Home" },
     { href: "/emergency", label: "Report Emergency" },
     { href: "/directory", label: "Veterinary Directory" },
+    { href: "/volunteer", label: "Volunteer" },
+    { href: "/track", label: "Track Report" },
     { href: "/donate", label: "Donate" },
     { href: "/about", label: "About Us" },
     { href: "/contact", label: "Contact" },
